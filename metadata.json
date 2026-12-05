@@ -1,0 +1,6 @@
+{
+  "name": "QuickDrop Live",
+  "description": "실시간 파일 & 앱 공유 공간",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

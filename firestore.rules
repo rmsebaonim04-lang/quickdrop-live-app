@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/quickdrop_rooms/{roomId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.roomName is string
+                            && request.resource.data.roomCode is string;
+      allow delete: if true;
+    }
+
+    match /artifacts/{appId}/public/data/quickdrop_files/{fileId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.roomId is string
+                            && request.resource.data.fileName is string;
+      allow delete: if true;
+    }
+
+    match /artifacts/{appId}/public/data/quickdrop_file_lists/{fileListId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.roomId is string
+                            && request.resource.data.listId is string
+                            && request.resource.data.name is string
+                            && request.resource.data.name.size() >= 1
+                            && request.resource.data.name.size() <= 100
+                            && request.resource.data.order is number;
+      allow delete: if true;
+    }
+
+    match /artifacts/{appId}/public/data/quickdrop_admin/{configId} {
+      allow get: if configId == 'config';
+      allow create, update: if configId == 'config'
+                            && request.resource.data.keys().hasAll(['passwordHash', 'updatedAt'])
+                            && request.resource.data.keys().hasOnly(['passwordHash', 'updatedAt'])
+                            && request.resource.data.passwordHash is string
+                            && request.resource.data.passwordHash.size() == 64
+                            && request.resource.data.passwordHash.matches('^[a-f0-9]{64}$')
+                            && request.resource.data.updatedAt is number;
+      allow delete: if false;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

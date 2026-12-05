@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "QuickDropRoom": {
+      "title": "QuickDropRoom",
+      "description": "Room containing files and access credentials in QuickDrop Live",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "description": "Unique room identifier"
+        },
+        "roomName": {
+          "type": "string",
+          "description": "Display name of the room"
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "Secret access code / password for the room"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Creation timestamp in milliseconds"
+        }
+      },
+      "required": ["roomId", "roomName", "roomCode"]
+    },
+    "QuickDropFile": {
+      "title": "QuickDropFile",
+      "description": "Shared file belonging to a specific room in QuickDrop Live",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "description": "Room identifier this file belongs to"
+        },
+        "listId": {
+          "type": "string",
+          "description": "File list identifier within the room"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original file name"
+        },
+        "fileType": {
+          "type": "string",
+          "description": "MIME type"
+        },
+        "fileSize": {
+          "type": "number",
+          "description": "File size in bytes"
+        },
+        "fileUrl": {
+          "type": "string",
+          "description": "Server streaming or storage download URL"
+        },
+        "fileData": {
+          "type": "string",
+          "description": "Base64 data URL (optional, for small thumbnails/files)"
+        },
+        "category": {
+          "type": "string",
+          "description": "File category (app, image, text, binary)"
+        },
+        "textContent": {
+          "type": "string",
+          "description": "Text or code content"
+        },
+        "uploaderUid": {
+          "type": "string",
+          "description": "Uploader UID or guest ID"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Creation timestamp in milliseconds"
+        }
+      },
+      "required": ["roomId", "fileName", "fileType", "fileSize", "category"]
+    },
+    "QuickDropAdminConfig": {
+      "title": "QuickDropAdminConfig",
+      "description": "Hashed admin console password configuration for QuickDrop Live",
+      "type": "object",
+      "properties": {
+        "passwordHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of the admin console password",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Last updated timestamp in milliseconds"
+        }
+      },
+      "required": ["passwordHash", "updatedAt"]
+    },
+    "QuickDropFileList": {
+      "title": "QuickDropFileList",
+      "description": "Named file list container within a QuickDrop Live room",
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string",
+          "description": "Room identifier this file list belongs to"
+        },
+        "listId": {
+          "type": "string",
+          "description": "Unique file list identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the file list",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "order": {
+          "type": "number",
+          "description": "Sort order index of the file list within the room"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Creation timestamp in milliseconds"
+        }
+      },
+      "required": ["roomId", "listId", "name", "order"]
+    }
+  },
+  "firestore": {
+    "/artifacts/{appId}/public/data/quickdrop_rooms/{roomId}": {
+      "schema": "QuickDropRoom",
+      "description": "Rooms metadata and credentials"
+    },
+    "/artifacts/{appId}/public/data/quickdrop_files/{fileId}": {
+      "schema": "QuickDropFile",
+      "description": "Files scoped by roomId and optional listId"
+    },
+    "/artifacts/{appId}/public/data/quickdrop_file_lists/{fileListId}": {
+      "schema": "QuickDropFileList",
+      "description": "Multiple named file lists scoped by roomId"
+    },
+    "/artifacts/{appId}/public/data/quickdrop_admin/{configId}": {
+      "schema": "QuickDropAdminConfig",
+      "description": "Admin console password hash configuration"
+    }
+  }
+}
